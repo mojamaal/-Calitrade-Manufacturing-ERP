@@ -286,6 +286,7 @@ function pay_inv(int $invoiceId, int $dayPaid, float $share = 1.0): void
 // ---------------------------------------------------------------------
 // Master data: users, warehouses, categories, customers, suppliers
 // ---------------------------------------------------------------------
+$pdo->exec("UPDATE users SET full_name = 'Anura Wickramasinghe' WHERE username = 'admin'");
 $pdo->exec("INSERT INTO territories (name) VALUES ('Colombo'),('Gampaha'),('Kalutara')");
 $hash = password_hash('demo123', PASSWORD_DEFAULT);
 $ins = $pdo->prepare('INSERT INTO users (username, password_hash, full_name, email, phone, role, territory_id) VALUES (:u,:h,:n,:e,:p,:r,NULL)');

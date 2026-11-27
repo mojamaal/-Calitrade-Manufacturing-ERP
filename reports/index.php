@@ -21,7 +21,7 @@ page_header('Owner summary', 'One page that answers the questions an owner asks 
 nav_reports();
 render_period_filter($period);
 ?>
-<div class="card mt-4 mb-4" style="background:var(--orange-soft);border-color:#B9DDE3"><div class="strong" style="font-size:15px">“How many garments did we manufacture <?= e(strtolower($period['label'])) ?>, which line performed best, how much fabric did we use and waste, how many failed inspection, and what did each order cost us?”</div></div>
+<div class="card mt-4 mb-4" style="background:var(--orange-soft);border-color:#B9DDE3"><div class="strong" style="font-size:15px">“How many garments did we manufacture <?= $period['preset'] ? e(strtolower($period['label'])) : 'between ' . e(fmt_date($from)) . ' and ' . e(fmt_date($to)) ?>, which line performed best, how much fabric did we use and waste, how many failed inspection, and what did each order cost us?”</div></div>
 <div class="grid grid-3 mb-4">
   <div class="card"><div class="kpi-label">Garments manufactured</div><div class="kpi-value hero"><?= number_format($prod['o']) ?></div><div class="kpi-desc">sewn in the period · <?= number_format($fgRecv) ?> received into finished goods<?= $prod['t'] ? ' · ' . round($prod['o'] / $prod['t'] * 100) . '% of target' : '' ?></div></div>
   <div class="card"><div class="kpi-label">Best performing line</div><div class="kpi-value hero" style="font-size:26px"><?= $best && $best['target'] ? e($best['code']) : '—' ?></div><div class="kpi-desc"><?= $best && $best['target'] ? round($best['output'] / $best['target'] * 100) . '% of target · ' . number_format($best['output']) . ' pcs' : 'No production recorded' ?></div></div>

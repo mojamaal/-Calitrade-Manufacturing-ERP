@@ -90,13 +90,21 @@ function bom_explode(int $bomId, array $lines): array
 /** Material cost of one piece for a size / colour at current average cost. */
 function bom_unit_material_cost(int $bomId, ?string $size = null, ?string $colour = null): float
 {
-    $c = 0.0;
-    foreach (bom_items_for($bomId) as $bi) {
-        if ($size !== null && !bom_applies($bi, $size, $colour)) continue;
-        if ($size === null && (!empty($bi['size']) || !empty($bi['colour']))) continue;
-        $c += (float) $bi['qty_per_unit'] * (1 + (float) $bi['wastage_pct'] / 100) * (float) $bi['avg_cost'];
+    $items = bom_items_for($bomId);
+    // With no size given, average the cost over every size x colour variant the style is offered in.
+    if ($size === null) {
+        $style = mfg_row('SELECT p.sizes_offered, p.colours_offered FROM boms b JOIN products p ON p.id = b.product_id WHERE b.id = :id', [':id' => $bomId]);
+        $list = fn($v) => array_values(array_filter(array_map('trim', explode(',', (string) $v)), 'strlen')) ?: [''];
+        $variants = [];
+        foreach ($list($style['sizes_offered'] ?? '') as $s) foreach ($list($style['colours_offered'] ?? '') as $col) $variants[] = [$s, $col];
+    } else $variants = [[$size, $colour]];
+    $c = 0.0; $n = 0;
+    foreach ($variants as [$s, $col]) {
+        $one = 0.0;
+        foreach ($items as $bi) if (bom_applies($bi, $s, $col)) $one += (float) $bi['qty_per_unit'] * (1 + (float) $bi['wastage_pct'] / 100) * (float) $bi['avg_cost'];
+        if ($one > 0) { $c += $one; $n++; }
     }
-    return round($c, 4);
+    return $n ? round($c / $n, 4) : 0.0;
 }
 
 /**

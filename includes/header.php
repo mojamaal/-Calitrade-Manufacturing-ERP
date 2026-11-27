@@ -102,7 +102,7 @@ $notifCount = count($notifications);
 <script src="<?= e(app_url('/assets/vendor/lucide.min.js')) ?>" defer></script>
 <link rel="stylesheet" href="<?= e(app_url('/assets/css/style.css')) ?>?v=6">
 <link rel="stylesheet" href="<?= e(app_url('/assets/css/erp.css')) ?>?v=1">
-<link rel="stylesheet" href="<?= e(app_url('/assets/css/mfg.css')) ?>?v=1">
+<link rel="stylesheet" href="<?= e(app_url('/assets/css/mfg.css')) ?>?v=3">
 <script>window.APP = { url: <?= json_encode(app_url('')) ?>, csrf: <?= json_encode(csrf_token()) ?>, currency: <?= json_encode(setting('currency_symbol', 'Rs.')) ?> };</script>
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">

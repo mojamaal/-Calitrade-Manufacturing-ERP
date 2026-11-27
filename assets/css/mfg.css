@@ -104,3 +104,8 @@ a.pstep:hover { border-color: var(--orange); box-shadow: var(--shadow-soft); }
 .row-total td { background: var(--surface-soft); font-weight: 700; }
 .mono-sm { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 .sticky-col { position: sticky; left: 0; background: var(--surface); }
+
+/* Menu button only on narrow screens; let schedule captions wrap */
+.topbar .icon-btn.menu-toggle { display: none; }
+.gantt-label .gl-s { white-space: normal; }
+@media (max-width: 720px) { .action-bar { position: static; } }

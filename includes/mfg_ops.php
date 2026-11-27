@@ -275,8 +275,9 @@ function so_production_stage(array $so): array
         } else $key = 'materials';
         if ($key === 'completed' && $p['fg'] > 0) $key = 'ready';
     }
-    if ($disp) $key = 'dispatched';
-    if ($invoiced) $key = 'invoiced';
+    // Only a fully shipped order counts as dispatched / invoiced; part deliveries stay at their production stage.
+    $outstanding = (int) mfg_val('SELECT COALESCE(SUM(qty - qty_dispatched - qty_cancelled),0) FROM sales_order_items WHERE so_id = :s', [':s' => $soId]);
+    if ($disp && $outstanding <= 0) { $key = 'dispatched'; if ($invoiced) $key = 'invoiced'; }
     return ['key' => $key, 'steps' => $steps, 'label' => $steps[$key]];
 }
 

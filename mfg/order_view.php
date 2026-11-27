@@ -34,6 +34,7 @@ if (in_array($mo['status'], ['released', 'in_progress'], true)) {
     if (can('production.record')) $acts .= '<a class="btn btn-secondary" href="' . e(app_url('/mfg/production_log.php?mo_id=' . $id)) . '">' . icon('shirt', 15) . ' Record sewing</a>';
 }
 $acts .= '<a class="btn btn-secondary" href="' . e(app_url('/mfg/print.php?id=' . $id)) . '" target="_blank">' . icon('printer', 15) . ' Job card</a>';
+require __DIR__ . '/../includes/header.php';
 page_header($mo['mo_no'] . ' · ' . $mo['style_name'], ($mo['customer'] ? e($mo['customer']) : 'Make for stock') . ($mo['so_no'] ? ' · <a class="link" href="' . e(app_url('/sales/order_view.php?id=' . $mo['so_id'])) . '">' . e($mo['so_no']) . '</a>' : '') . ' · BOM ' . e($mo['bom_no']) . ' v' . (int) $mo['bom_version'], $acts, [['Manufacturing orders', '/mfg/orders.php'], [$mo['mo_no'], null]]);
 echo $mo['status'] === 'cancelled' ? '<div class="callout bad mb-4">This order was cancelled.</div>' : workflow_steps($steps, $mo['status']);
 
@@ -46,7 +47,7 @@ elseif ($p['qc'] > $p['packed']) echo next_step('package', number_format($p['qc'
 ?>
 <div class="hero-strip">
   <div><div class="hl">Quantity</div><div class="hv"><?= number_format($mo['qty_planned']) ?></div><div class="hs"><?= count($lines) ?> size / colour lines</div></div>
-  <div><div class="hl">Due</div><div class="hv" style="font-size:16px"><?= $mo['due_date'] ? e(fmt_date($mo['due_date'])) : '—' ?></div><div class="hs"><?= due_chip($mo['due_date'], $done) ?></div></div>
+  <div><div class="hl">Due</div><div class="hv" style="font-size:16px"><?= $mo['due_date'] ? e(fmt_date($mo['due_date'])) : '—' ?></div><div class="hs"><?= $done ? '' : due_chip($mo['due_date'], false, false) ?></div></div>
   <div><div class="hl">Line</div><div class="hv" style="font-size:16px"><?= e($mo['line_name'] ?: 'Not assigned') ?></div><div class="hs"><?= can('planning.manage') ? '<a class="link" href="' . e(app_url('/mfg/planning.php?mo_id=' . $id)) . '">Schedule</a>' : '' ?></div></div>
   <div><div class="hl">Cost per piece</div><div class="hv"><?= can('costing.view') ? format_money($cost['unit_actual']) : '—' ?></div><div class="hs"><?= $cost['is_final'] ? 'actual, per good piece' : 'to date · planned ' . (can('costing.view') ? format_money($cost['unit_planned']) : '—') ?></div></div>
   <div><div class="hl">Status</div><div class="hv" style="font-size:16px"><?= status_badge($mo['status']) ?> <?= priority_badge($mo['priority']) ?></div><div class="hs"><?= $p['pct'] ?>% delivered to stock</div></div>

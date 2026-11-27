@@ -10,11 +10,12 @@ $wq = $whId ? ' AND s.warehouse_id = ' . $whId : '';
 $skus = mfg_fetch("SELECT p.id, p.code, p.name, p.size, p.colour, p.parent_id, p.avg_cost, p.default_price, COALESCE((SELECT SUM(s.on_hand) FROM stock s WHERE s.product_id = p.id $wq),0) AS on_hand FROM products p WHERE $w AND p.is_active = 1 ORDER BY p.parent_id, p.colour");
 $byStyle = []; $total = 0; $value = 0.0; $reservedTot = 0;
 foreach ($skus as $s) {
-    $res = reserved_qty((int) $s['id'], $whId ?: null);
+    $res = min(reserved_qty((int) $s['id'], $whId ?: null), max(0, (float) $s['on_hand']));
     $s['reserved'] = $res; $s['avail'] = (float) $s['on_hand'] - $res; $byStyle[(int) $s['parent_id']][] = $s;
     $total += $s['on_hand']; $value += $s['on_hand'] * (float) $s['avg_cost']; $reservedTot += $res;
 }
 $styleNames = array_column($styles, 'name', 'id');
+uasort($byStyle, fn($a, $b) => array_sum(array_column($b, 'on_hand')) <=> array_sum(array_column($a, 'on_hand')));
 $awaiting = (int) mfg_val("SELECT COALESCE(SUM(soi.qty - soi.qty_dispatched - soi.qty_cancelled),0) FROM sales_order_items soi JOIN sales_orders so ON so.id = soi.so_id WHERE so.status IN ('confirmed','partially_fulfilled')");
 $pageTitle = 'Finished goods';
 require __DIR__ . '/../includes/header.php';

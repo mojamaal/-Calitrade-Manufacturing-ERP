@@ -29,13 +29,15 @@ function qty_progress(int|float $done, int|float $total, string $unit = ''): str
 }
 
 /** Delivery-date chip: "in 5 days" / "3 days late". */
-function due_chip(?string $due, bool $done = false): string
+function due_chip(?string $due, bool $done = false, bool $withDate = true): string
 {
     if (!$due) return '<span class="text-muted">—</span>';
     if ($done) return '<span class="text-secondary">' . e(fmt_date($due)) . '</span>';
     $d = (int) floor((strtotime($due) - strtotime(app_today())) / 86400);
     $cls = $d < 0 ? 'text-error' : ($d <= 3 ? 'text-warning' : 'text-secondary');
-    return '<span class="' . $cls . ' nowrap">' . e(fmt_date($due)) . '<div class="cell-sub ' . $cls . '">' . ($d < 0 ? abs($d) . ' day(s) late' : ($d === 0 ? 'due today' : 'in ' . $d . ' day(s)')) . '</div></span>';
+    $rel = $d < 0 ? abs($d) . ' day(s) late' : ($d === 0 ? 'due today' : 'in ' . $d . ' day(s)');
+    if (!$withDate) return '<span class="' . $cls . '">' . $rel . '</span>';
+    return '<span class="' . $cls . ' nowrap">' . e(fmt_date($due)) . '<div class="cell-sub ' . $cls . '">' . $rel . '</div></span>';
 }
 
 function priority_badge(string $p): string

@@ -8,7 +8,11 @@
 ![Frameworks](https://img.shields.io/badge/Frameworks-none-0B6E7F)
 ![License](https://img.shields.io/badge/License-Proprietary%20(view%20only)-red)
 
+![Calitrade ERP: dashboard, manufacturing order, production planning and mobile view](docs/screenshots/hero.webp)
+
 **~16,000 lines of code · 94 database tables · 20 business modules · 13 user roles · double-entry accounting built in**
+
+**[Product tour](#product-tour) · [Engineering highlights](#engineering-highlights) · [Modules](#modules) · [Tech stack](#tech-stack) · [About the developer](#about-the-developer)**
 
 ---
 
@@ -22,6 +26,72 @@ A factory is not a shop. It buys fabric, thread and zippers, and turns them into
 - *What did each T-shirt actually cost, and did this order make money?*
 
 **Calitrade ERP** answers them from one system, designed around how a Sri Lankan apparel manufacturer works.
+
+## Product tour
+
+All screens show the running application with demo data for a fictional garment manufacturer. Click any image to see it full size.
+
+### 1. The owner's view
+
+One screen shows what needs attention today: late orders, material shortages, machines down, output against target, quality, fabric use and profit.
+
+![Management dashboard](docs/screenshots/dashboard.webp)
+
+### 2. From customer order to the factory floor
+
+Every manufacturing order shows how many pieces have been cut, sewn, finished, passed, packed and stocked, for each size and colour.
+
+![Manufacturing order with production pipeline](docs/screenshots/manufacturing-order.webp)
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/bill-of-materials.webp"><img src="docs/screenshots/bill-of-materials.webp" alt="Bill of materials"></a><br><b>Bill of materials</b><br>Consumption by size and colour, wastage allowance, standard cost and margin.</td>
+<td width="50%" valign="top"><a href="docs/screenshots/material-requirement.webp"><img src="docs/screenshots/material-requirement.webp" alt="Material requirement of an order"></a><br><b>Order material requirement</b><br>What an order needs, what is free in stores and what is short.</td>
+</tr>
+</table>
+
+### 3. Planning ahead
+
+![Material requirement planning](docs/screenshots/mrp.webp)
+
+<p align="center"><i>Material requirement planning nets demand against stock and incoming purchases, then raises purchase orders in one step.</i></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/planning.webp"><img src="docs/screenshots/planning.webp" alt="Production planning timeline"></a><br><b>Line scheduling</b><br>Capacity per line, a timeline view and early warning when work falls behind.</td>
+<td width="50%" valign="top"><a href="docs/screenshots/time-and-action.webp"><img src="docs/screenshots/time-and-action.webp" alt="Time and action plan"></a><br><b>Time and action</b><br>Delivery milestones that update from real production events.</td>
+</tr>
+</table>
+
+### 4. Making and checking the garments
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/fabric-rolls.webp"><img src="docs/screenshots/fabric-rolls.webp" alt="Fabric roll reconciliation"></a><br><b>Fabric rolls</b><br>Roll-level tracking, reconciled against system stock.</td>
+<td width="50%" valign="top"><a href="docs/screenshots/cutting.webp"><img src="docs/screenshots/cutting.webp" alt="Cutting order"></a><br><b>Cutting</b><br>Actual fabric use against plan, roll by roll and size by size.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/quality-control.webp"><img src="docs/screenshots/quality-control.webp" alt="Quality control dashboard"></a><br><b>Quality control</b><br>Defects by type, production line and order.</td>
+<td width="50%" valign="top"><a href="docs/screenshots/finished-goods.webp"><img src="docs/screenshots/finished-goods.webp" alt="Finished goods by size and colour"></a><br><b>Finished goods</b><br>Stock in a size and colour grid, with reservations.</td>
+</tr>
+</table>
+
+### 5. Knowing the numbers
+
+![Production costing, planned against actual](docs/screenshots/costing.webp)
+
+<p align="center"><i>Planned against actual cost per garment, including the price of wasted fabric.</i></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/owner-summary.webp"><img src="docs/screenshots/owner-summary.webp" alt="Owner summary report"></a><br><b>Owner summary</b><br>Output, best line, fabric waste, failures and order costs on one page.</td>
+<td width="50%" valign="top"><a href="docs/screenshots/payroll.webp"><img src="docs/screenshots/payroll.webp" alt="Payroll run"></a><br><b>Payroll</b><br>Attendance-driven salaries with overtime, EPF and ETF.</td>
+</tr>
+</table>
+
+### 6. Built for the shop floor too
+
+![Mobile views: dashboard, manufacturing order and production entry](docs/screenshots/mobile.webp)
 
 ## The workflow it runs
 

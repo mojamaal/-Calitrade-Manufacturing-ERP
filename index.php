@@ -46,7 +46,7 @@ $allCap = max(1, $cap['raw'] + $cap['wip'] + $cap['fg']);
 
 $pageTitle = 'Dashboard';
 require __DIR__ . '/includes/header.php';
-page_header($greeting . ', ' . explode(' ', current_user()['full_name'])[0], 'Factory overview for <strong>' . e($period['label']) . '</strong> (' . e(fmt_date($from)) . ' – ' . e(fmt_date($to)) . ')',
+page_header($greeting . ', ' . explode(' ', current_user()['full_name'])[0], 'Factory overview for <strong>' . e($period['label']) . '</strong>' . ($period['preset'] ? ' (' . e(fmt_date($from)) . ' – ' . e(fmt_date($to)) . ')' : ''),
     (can('sales.create') ? '<a class="btn btn-primary" href="' . e(app_url('/sales/order_form.php')) . '">' . icon('plus', 16) . ' New customer order</a>' : '') . (can('reports.view') ? '<a class="btn btn-secondary" href="' . e(app_url('/reports/index.php')) . '">' . icon('bar-chart-3', 16) . ' Owner summary</a>' : ''));
 render_period_filter($period);
 $tiles = [
